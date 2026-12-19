@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fovea: study from video, on your Mac</title>
+  <title>Fovea: Claude Code inside a video player</title>
   <meta name="author" content="Pham Tri Quang">
-  <meta name="description" content="A Mac app that keeps a video, its paper, your notes and your questions in one window.">
+  <meta name="description" content="A Mac app for studying lectures with Claude Code. It sees the second you are at, draws on the picture, writes your notes and runs the numbers.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://triquang26.github.io/fovea/">
   <meta property="og:title" content="Fovea">
-  <meta property="og:description" content="A Mac app that keeps a video, its paper, your notes and your questions in one window.">
+  <meta property="og:description" content="A Mac app for studying lectures with Claude Code. It sees the second you are at, draws on the picture, writes your notes and runs the numbers.">
   <meta property="og:image" content="https://triquang26.github.io/fovea/img/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="img/icon.png">
@@ -31,6 +31,9 @@
     .get { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; } .btn { display: inline-block; background: var(--ink); color: var(--paper); font: 600 16px 'Source Sans 3', sans-serif; padding: 12px 20px; border-radius: 9px; } .btn:hover { background: #000; text-decoration: none; }
     .small { font: 15px/1.5 'Source Sans 3', sans-serif; color: var(--muted); }
     .shot { border-radius: 12px; border: 1px solid var(--rule); background: var(--sheet); overflow: hidden; } .shot img { width: 100%; }
+    .ask { font-style: italic; border-left: 2px solid var(--accent); padding-left: 14px; margin: 0 0 14px; }
+    .said { margin: 14px 2px 0; } .said .ask { margin: 0; display: inline-block; }
+    .shot img + img { border-top: 1px solid var(--rule); } .wide { padding: 52px 0; border-top: 1px solid var(--rule); } .wide > div:first-child { max-width: 38em; margin-bottom: 24px; }
     .row { display: grid; grid-template-columns: 4fr 7fr; gap: 44px; align-items: center; padding: 52px 0; border-top: 1px solid var(--rule); } .row > *, .plain > * { min-width: 0; } .row.flip { grid-template-columns: 7fr 4fr; }
     .row.first { border-top: 0; padding-top: 72px; }
     h2 { font-size: 28px; line-height: 1.2; letter-spacing: -0.012em; font-weight: 600; margin: 0 0 12px; text-wrap: balance; } p { margin: 0 0 14px; }
@@ -47,22 +50,39 @@
 <header class="wrap"><img src="img/icon.png" alt="">Fovea<nav><a href="#install">Install</a><a href="https://github.com/triquang26/fovea">GitHub</a></nav></header>
 <main class="wrap">
   <section class="top">
-    <h1>Study a video the way you study a paper</h1>
-    <p class="lead">Fovea is a Mac app that keeps a lecture, its PDF, your notes and your questions in one window, all tied to the second you are watching.</p>
+    <h1>Claude Code, inside a video player</h1>
+    <p class="lead">Fovea is a Mac app for studying lectures. Claude sees the second you are at, the sentence being said and the text you selected in the PDF. It answers by drawing on the picture, writing in your notes and running code.</p>
     <div class="get"><a class="btn" href="https://github.com/triquang26/fovea/releases/latest/download/Fovea.dmg">Download for Mac</a><span class="small">Free, 41 MB. macOS 13 or later, Apple silicon.</span></div>
   </section>
-  <div class="shot"><img src="img/window.webp" width="2400" height="1504" alt="A lecture on optimal transport playing beside typed notes with formulas and links to moments in the video"></div>
+  <div class="shot"><img src="img/ask.webp" width="1280" height="800" alt="Asked why a column adds up to b, Claude boxes the column in the video and circles its total"></div>
+  <div class="said"><p class="ask">Why does every column have to add up to b? Show me on the picture, with the middle column.</p></div>
+  <p class="small" style="margin:12px 2px 0">Every recording here is a real session on a real lecture. Only the waiting is cut.</p>
 
-  <section class="row first"><div><h2>Notes that remember the second</h2><p>Type next to the video. A time in your notes is a link: click it and the video goes there.</p><p>Formulas, to-do items and frames from the video all fit in. Put an answer behind a button and the page becomes a quiz.</p></div>
-    <div class="shot"><img src="img/notes.webp" width="1080" height="1114" loading="lazy" alt="Notes with two formulas, links to 3:58 and 4:42, a to-do list and a hidden answer"></div></section>
+  <section class="plain" style="border-top:0;padding-top:72px"><h2>It is your own Claude Code</h2><table>
+    <tr><td>Your setup</td><td>Fovea runs the <code>claude</code> program on your Mac. Your skills, MCP servers, <code>CLAUDE.md</code>, models and effort levels all work here.</td></tr>
+    <tr><td>Your account</td><td>No API key. Add several accounts and pick one for each chat.</td></tr>
+    <tr><td>Chat or terminal</td><td><kbd>⌘J</kbd> opens a chat beside the video. One click turns it into the real terminal.</td></tr>
+    <tr><td>No explaining where you are</td><td>Each message carries the time, the scene, the lines being said, the PDF page and what you selected. "Why 0.4?" is a complete question.</td></tr>
+  </table></section>
+
+  <section class="row flip"><div class="shot"><img src="img/check.webp" width="1280" height="800" loading="lazy" alt="Claude computes the cost of the plan on screen and confirms 4.3 and 2.1"></div>
+    <div><h2>Check the video</h2><p class="ask">Don't trust the video. Compute the cost of the plan on screen in Python, then solve for the best plan and tell me if the video's 2.1 is right.</p><p>It read the numbers on the frame, ran the code and went through all 14 corners of the problem. The video is right.</p></div></section>
+  <section class="row"><div><h2>Write the notes</h2><p class="ask">Put this in my notes: the formula with each symbol explained, the numbers you just checked, the frame, and two quiz questions with hidden answers.</p><p>The notes are one file that you both edit. You see the changes as they land, and Undo takes them back.</p></div>
+    <div class="shot"><img src="img/write.webp" width="1280" height="800" loading="lazy" alt="Claude writes formulas, numbers and quiz questions into the notes beside the video"></div></section>
+  <section class="row flip"><div class="shot"><img src="img/play.webp" width="1000" height="576" loading="lazy" alt="Dragging rho changes how much mass the plan ships"></div>
+    <div><h2>Turn a scene into something you can move</h2><p class="ask">Make this scene something I can play with: one web page where I drag rho and the masses.</p><p>It took about five minutes, and Claude checked the page against the numbers in the video. <a href="demo/unbalanced.html">Try the page it made</a>.</p></div></section>
+  <section class="row"><div><h2>Read the whole course</h2><p class="ask">Read all five lectures. Where does the Sinkhorn update change, and what is the new formula each time? One table, with the minute.</p><p>It read five transcripts, gave the lecture and minute for each change, and said which formula it had worked out itself.</p></div>
+    <div class="shot"><img src="img/library-read.webp" width="1600" height="1000" loading="lazy" alt="A table of how the Sinkhorn update changes over five lectures"></div></section>
+  <section class="row flip"><div class="shot"><img src="img/chat.webp" width="1280" height="800" loading="lazy" alt="A floating chat over the video answers with lectures and minutes"></div>
+    <div><h2>Ask without leaving the video</h2><p class="ask">I have 15 minutes before a talk on retrieval. Which parts of these five lectures should I watch again?</p><p><kbd>⌘N</kbd> opens a chat over whatever you are watching. Press <kbd>Esc</kbd> to put it away. Claude keeps working and the answer waits in the sidebar.</p></div></section>
+  <section class="row"><div><h2>Type /</h2><p><code>/explain</code>, <code>/mark</code>, <code>/quiz</code>, <code>/note</code>, <code>/check</code>, <code>/play</code>, <code>/paper</code> and <code>/library</code> do the usual things in one word. Your own Claude Code commands and skills are in the same list.</p></div>
+    <div class="shot"><img src="img/slash.webp" width="1600" height="1000" loading="lazy" alt="The slash menu over a video"></div></section>
   <section class="row flip"><div class="shot"><img src="img/marks.webp" width="1600" height="983" loading="lazy" alt="A circle, a box and a handwritten label drawn on a frame of the video"></div>
-    <div><h2>Draw on the picture</h2><p>Press <kbd>A</kbd> and circle the number that confuses you. The drawing comes back each time the video reaches that moment, and <kbd>H</kbd> hides it.</p><p>The video file itself is never changed.</p></div></section>
+    <div><h2>Draw on the picture yourself</h2><p>Press <kbd>A</kbd> and circle the number that confuses you. The drawing comes back each time the video reaches that moment, and <kbd>H</kbd> hides it. The video file is never changed.</p></div></section>
   <section class="row"><div><h2>The paper stays open</h2><p>Drop a PDF on a video and read both side by side. Hold <kbd>⇧</kbd> and drag to cut out a figure or an equation and ask about it.</p></div>
     <div class="shot"><img src="img/paper.webp" width="1600" height="848" loading="lazy" alt="A video beside page 22 of its source, with figures"></div></section>
   <section class="row flip"><div class="shot"><img src="img/search.webp" width="1600" height="983" loading="lazy" alt="Searching the word marginal lists the sentences that contain it"></div>
     <div><h2>Find the sentence</h2><p><kbd>⌘T</kbd> searches every title, scene and spoken line in your library. Pick a result and it plays from there.</p><p>Spoken lines come from subtitles, so add an SRT or VTT file if you have one.</p></div></section>
-  <section class="row"><div><h2>Ask about what is on screen</h2><p>The chat knows the scene, the sentence being said and the text you selected in the PDF. It can also write in your notes and point at things in the picture.</p><p class="small">This part is optional. It runs on Claude Code with your own account, which you connect in Settings.</p></div>
-    <div class="shot"><img src="img/dark.webp" width="1600" height="1003" loading="lazy" alt="The dark theme, with the transcript following the video"></div></section>
 
   <section class="plain" id="install"><h2>Install</h2><div>
     <ol><li>Download <a href="https://github.com/triquang26/fovea/releases/latest/download/Fovea.dmg">Fovea.dmg</a>, open it, and drag Fovea to Applications.</li>
@@ -74,13 +94,14 @@
 
   <section class="plain"><h2>What you need</h2><table>
     <tr><td>To watch, take notes and draw</td><td>Nothing else. Add an MP4 or MOV and start.</td></tr>
-    <tr><td>To ask questions</td><td>A Claude account. Settings installs Claude Code and signs you in. You can add more than one account.</td></tr>
+    <tr><td>To use Claude</td><td>A Claude account that includes Claude Code. Settings installs Claude Code and signs you in. You can add more than one account.</td></tr>
     <tr><td>To share a video by link</td><td>A Hugging Face token with write access. It is kept in your Mac's Keychain.</td></tr>
   </table></section>
 
   <section class="plain"><h2>Your files</h2><div><p>Videos you add are copied to <code>Movies/Fovea</code>, and the originals stay where they were. Notes and drawings are plain files on your Mac. Fovea has no server and collects nothing.</p>
-    <p>Three things use the network: questions go to Claude through your account, a video is uploaded only when you press Upload (anyone with the link can then watch it), and the fonts load from Google Fonts.</p></div></section>
+    <p>In the chat, Claude Code runs in auto mode: it does not ask you before it runs a command or edits a file, and its own safety check blocks what looks risky. The terminal asks as usual.</p>
+    <p>Three things use the network: questions, and what Claude reads to answer them, go to Anthropic through your account, a video is uploaded only when you press Upload (anyone with the link can then watch it), and the fonts load from Google Fonts.</p></div></section>
 </main>
-<footer class="wrap small">Made by <a href="https://triquang26.github.io/">Pham Tri Quang</a>. Found a problem? <a href="https://github.com/triquang26/fovea/issues">Tell me on GitHub</a>.</footer>
+<footer class="wrap small"><p>Fovea is an independent project, not made or endorsed by Anthropic, Google or Hugging Face. The lectures in the pictures were made with a separate video engine that is not part of the download.</p>Made by <a href="https://triquang26.github.io/">Pham Tri Quang</a>. Found a problem? <a href="https://github.com/triquang26/fovea/issues">Tell me on GitHub</a>.</footer>
 </body>
 </html>
