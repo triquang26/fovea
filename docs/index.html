@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fovea: study from video, on your Mac</title>
+  <meta name="author" content="Pham Tri Quang">
+  <meta name="description" content="A Mac app that keeps a video, its paper, your notes and your questions in one window.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://triquang26.github.io/fovea/">
+  <meta property="og:title" content="Fovea">
+  <meta property="og:description" content="A Mac app that keeps a video, its paper, your notes and your questions in one window.">
+  <meta property="og:image" content="https://triquang26.github.io/fovea/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="img/icon.png">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --paper: #f3eee1; --ink: #1c2024; --muted: #5e5a52; --rule: #d9d1bf; --accent: #9e4420; --sheet: #fbf8f0; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.6 'Source Serif 4', Georgia, serif; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent); text-decoration: none; } a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    img { display: block; max-width: 100%; height: auto; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    header { display: flex; align-items: center; gap: 10px; padding-top: 22px; padding-bottom: 22px; font: 600 16px 'Source Sans 3', sans-serif; }
+    header img { width: 30px; height: 30px; } header nav { margin-left: auto; display: flex; gap: 22px; font-weight: 400; } header nav a { color: var(--muted); }
+    .top { padding: 44px 0 40px; }
+    h1 { font-size: clamp(34px, 5.4vw, 56px); line-height: 1.08; letter-spacing: -0.022em; font-weight: 600; margin: 0 0 18px; max-width: 15em; text-wrap: balance; }
+    .lead { font-size: 20px; max-width: 33em; margin: 0 0 26px; color: var(--muted); }
+    .get { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; } .btn { display: inline-block; background: var(--ink); color: var(--paper); font: 600 16px 'Source Sans 3', sans-serif; padding: 12px 20px; border-radius: 9px; } .btn:hover { background: #000; text-decoration: none; }
+    .small { font: 15px/1.5 'Source Sans 3', sans-serif; color: var(--muted); }
+    .shot { border-radius: 12px; border: 1px solid var(--rule); background: var(--sheet); overflow: hidden; } .shot img { width: 100%; }
+    .row { display: grid; grid-template-columns: 4fr 7fr; gap: 44px; align-items: center; padding: 52px 0; border-top: 1px solid var(--rule); } .row > *, .plain > * { min-width: 0; } .row.flip { grid-template-columns: 7fr 4fr; }
+    .row.first { border-top: 0; padding-top: 72px; }
+    h2 { font-size: 28px; line-height: 1.2; letter-spacing: -0.012em; font-weight: 600; margin: 0 0 12px; text-wrap: balance; } p { margin: 0 0 14px; }
+    kbd { font: 14px ui-monospace, Menlo, monospace; background: var(--sheet); border: 1px solid var(--rule); border-radius: 5px; padding: 1px 6px; }
+    .plain { border-top: 1px solid var(--rule); padding: 52px 0; display: grid; grid-template-columns: 4fr 7fr; gap: 44px; }
+    ol, ul { margin: 0; padding-left: 1.2em; } li { margin: 0 0 10px; }
+    pre { margin: 10px 0 14px; padding: 14px 16px; background: #1c2024; color: #f3eee1; border-radius: 9px; overflow-x: auto; font: 14px/1.5 ui-monospace, Menlo, monospace; }
+    table { border-collapse: collapse; width: 100%; } td { padding: 10px 0; border-bottom: 1px solid var(--rule); vertical-align: top; } td:first-child { width: 36%; font-weight: 600; padding-right: 16px; } tr:last-child td { border-bottom: 0; }
+    footer { border-top: 1px solid var(--rule); padding: 26px 0 48px; }
+    @media (max-width: 800px) { body { font-size: 17px; } .row, .row.flip, .plain { grid-template-columns: 1fr; gap: 22px; padding: 38px 0; } .row.flip > .shot { order: 2; } .top { padding-top: 18px; } td:first-child { width: 40%; } }
+  </style>
+</head>
+<body>
+<header class="wrap"><img src="img/icon.png" alt="">Fovea<nav><a href="#install">Install</a><a href="https://github.com/triquang26/fovea">GitHub</a></nav></header>
+<main class="wrap">
+  <section class="top">
+    <h1>Study a video the way you study a paper</h1>
+    <p class="lead">Fovea is a Mac app that keeps a lecture, its PDF, your notes and your questions in one window, all tied to the second you are watching.</p>
+    <div class="get"><a class="btn" href="https://github.com/triquang26/fovea/releases/latest/download/Fovea.dmg">Download for Mac</a><span class="small">Free, 41 MB. macOS 13 or later, Apple silicon.</span></div>
+  </section>
+  <div class="shot"><img src="img/window.webp" width="2400" height="1504" alt="A lecture on optimal transport playing beside typed notes with formulas and links to moments in the video"></div>
+
+  <section class="row first"><div><h2>Notes that remember the second</h2><p>Type next to the video. A time in your notes is a link: click it and the video goes there.</p><p>Formulas, to-do items and frames from the video all fit in. Put an answer behind a button and the page becomes a quiz.</p></div>
+    <div class="shot"><img src="img/notes.webp" width="1080" height="1114" loading="lazy" alt="Notes with two formulas, links to 3:58 and 4:42, a to-do list and a hidden answer"></div></section>
+  <section class="row flip"><div class="shot"><img src="img/marks.webp" width="1600" height="983" loading="lazy" alt="A circle, a box and a handwritten label drawn on a frame of the video"></div>
+    <div><h2>Draw on the picture</h2><p>Press <kbd>A</kbd> and circle the number that confuses you. The drawing comes back each time the video reaches that moment, and <kbd>H</kbd> hides it.</p><p>The video file itself is never changed.</p></div></section>
+  <section class="row"><div><h2>The paper stays open</h2><p>Drop a PDF on a video and read both side by side. Hold <kbd>⇧</kbd> and drag to cut out a figure or an equation and ask about it.</p></div>
+    <div class="shot"><img src="img/paper.webp" width="1600" height="848" loading="lazy" alt="A video beside page 22 of its source, with figures"></div></section>
+  <section class="row flip"><div class="shot"><img src="img/search.webp" width="1600" height="983" loading="lazy" alt="Searching the word marginal lists the sentences that contain it"></div>
+    <div><h2>Find the sentence</h2><p><kbd>⌘T</kbd> searches every title, scene and spoken line in your library. Pick a result and it plays from there.</p><p>Spoken lines come from subtitles, so add an SRT or VTT file if you have one.</p></div></section>
+  <section class="row"><div><h2>Ask about what is on screen</h2><p>The chat knows the scene, the sentence being said and the text you selected in the PDF. It can also write in your notes and point at things in the picture.</p><p class="small">This part is optional. It runs on Claude Code with your own account, which you connect in Settings.</p></div>
+    <div class="shot"><img src="img/dark.webp" width="1600" height="1003" loading="lazy" alt="The dark theme, with the transcript following the video"></div></section>
+
+  <section class="plain" id="install"><h2>Install</h2><div>
+    <ol><li>Download <a href="https://github.com/triquang26/fovea/releases/latest/download/Fovea.dmg">Fovea.dmg</a>, open it, and drag Fovea to Applications.</li>
+      <li>Open Fovea. macOS will say it cannot check the app, because it is not yet registered with Apple.</li>
+      <li>Go to System Settings, Privacy &amp; Security, scroll down and click <b>Open Anyway</b>. You do this once.</li></ol>
+    <p style="margin-top:18px">Or paste this in Terminal. It downloads the same app, checks it and puts it in Applications:</p>
+    <pre>curl -fsSL https://triquang26.github.io/fovea/install.sh | bash</pre>
+    <p class="small">You can <a href="install.sh">read the script</a> first.</p></div></section>
+
+  <section class="plain"><h2>What you need</h2><table>
+    <tr><td>To watch, take notes and draw</td><td>Nothing else. Add an MP4 or MOV and start.</td></tr>
+    <tr><td>To ask questions</td><td>A Claude account. Settings installs Claude Code and signs you in. You can add more than one account.</td></tr>
+    <tr><td>To share a video by link</td><td>A Hugging Face token with write access. It is kept in your Mac's Keychain.</td></tr>
+  </table></section>
+
+  <section class="plain"><h2>Your files</h2><div><p>Videos you add are copied to <code>Movies/Fovea</code>, and the originals stay where they were. Notes and drawings are plain files on your Mac. Fovea has no server and collects nothing.</p>
+    <p>Three things use the network: questions go to Claude through your account, a video is uploaded only when you press Upload (anyone with the link can then watch it), and the fonts load from Google Fonts.</p></div></section>
+</main>
+<footer class="wrap small">Made by <a href="https://triquang26.github.io/">Pham Tri Quang</a>. Found a problem? <a href="https://github.com/triquang26/fovea/issues">Tell me on GitHub</a>.</footer>
+</body>
+</html>
