@@ -56,7 +56,7 @@
 <main class="w">
   <section class="q">
     <h2>“Why does every column have to add up to b? Show me on the picture, with the middle column.”</h2>
-    <video src="img/ask.mp4" poster="img/ask.jpg" style="background-image:url(img/ask.jpg)" width="1770" height="1110" muted loop playsinline preload="auto" aria-label="Claude boxes the middle column in the paused video, circles its total and explains it in the chat"></video>
+    <video src="img/ask.mp4" poster="img/ask.jpg" style="background-image:url(img/ask.jpg)" width="1770" height="1110" muted loop playsinline preload="none" aria-label="Claude boxes the middle column in the paused video, circles its total and explains it in the chat"></video>
     <p>The box, the circle and the two pink labels are Claude’s. They come back whenever the video reaches 4:44, and the video file stays as it was. Press <kbd>A</kbd> to draw your own. These are real sessions with the waiting cut out. Click one to pause it.</p>
   </section>
 
@@ -124,7 +124,8 @@
 <script>
   // a recording plays while it is on screen; one that the reader paused stays paused
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, films = document.querySelectorAll("video");
-  const eye = new IntersectionObserver(l => l.forEach(({ target: v, isIntersecting: on }) => on ? v.held || v.play().catch(() => {}) : v.pause()), { threshold: .4 });
+  const start = (v, n = 0) => { v.play().catch(() => {}); if (n < 3) setTimeout(() => { if (!v.paused && v.readyState < 2 && v.buffered.length && v.buffered.end(0) > 1) { v.load(); start(v, n + 1); } }, 900); };   // Safari can hold a loaded film at its first frame
+  const eye = new IntersectionObserver(l => l.forEach(({ target: v, isIntersecting: on }) => on ? v.held || start(v) : v.pause()), { threshold: .4 });
   films.forEach(v => { v.held = v.controls = calm; v.tabIndex = 0; v.onclick = () => { v.held = !v.paused; v.paused ? v.play() : v.pause(); }; v.onkeydown = e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); v.onclick(); } }; eye.observe(v); });
   const frame = document.querySelector("iframe");
   frame.onload = () => { const d = frame.contentDocument, b = d.body, cut = d.createElement("style"); cut.textContent = ".check, [aria-label='Plan as a table'] { display: none } main { padding-bottom: 24px !important }"; d.head.append(cut);   // the tables are on the full page
