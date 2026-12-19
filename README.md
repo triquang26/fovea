@@ -2,29 +2,21 @@
 
 # Fovea
 
-**Claude Code, inside a video player.** Fovea is a Mac app for studying lectures. Claude sees the second you are at, the scene, the sentence being said and the text you selected in the PDF. It answers by drawing on the picture, writing in your notes and running code.
+A Mac video player for lectures, with Claude Code built in. Stop the video and ask about what is on screen. Claude already has the timestamp, the subtitles around it and the PDF page you have open.
 
-**[Website](https://triquang26.github.io/fovea/)** · **[Download for Mac](https://github.com/triquang26/fovea/releases/latest/download/Fovea.dmg)** (41 MB, macOS 13 or later, Apple silicon)
-
-![Asked why a column adds up to b, Claude boxes the column in the video and circles its total](docs/img/ask.webp)
+[Download for Mac](https://github.com/triquang26/fovea/releases/latest/download/Fovea.dmg) (41 MB, macOS 13 or later, Apple silicon) or see the [website](https://triquang26.github.io/fovea/), where the recordings are sharper.
 
 > Why does every column have to add up to b? Show me on the picture, with the middle column.
 
-Every recording on this page is a real session on a real lecture. Only the waiting is cut.
+![Claude boxes the middle column in the paused video, circles its total and explains it in the chat](docs/img/ask.webp)
 
-## Claude Code native
+The box, the circle and the pink labels are Claude's. They come back whenever the video reaches 4:44, and the video file stays as it was. The recordings here are real sessions with the waiting cut out.
 
-Fovea does not have its own chatbot. It runs the `claude` program on your Mac, signed in as you.
+## How Claude is connected
 
-- **Your setup comes along.** Your skills, MCP servers, `CLAUDE.md`, models and effort levels all work here.
-- **No API key.** It uses your Claude account. Add several accounts in Settings and pick one for each chat.
-- **Chat or terminal.** `⌘J` opens a chat beside the video. One click turns it into the real Claude Code terminal.
-- **It can act.** It reads the subtitles and the PDF, writes files, runs Python, edits your notes and draws on the frame.
-- **It keeps working.** Put a chat away and go on watching. The sidebar shows the step it is on and tells you when it is done.
+The chat runs the `claude` program on your Mac with your login. Your skills, MCP servers and `CLAUDE.md` work, and there is no API key to set up. `⌘J` opens it beside the video, and you can switch it to the normal terminal. If you have more than one Claude account, add them in Settings and choose one per chat.
 
-### What Claude gets with each question
-
-You never have to describe where you are. A Claude Code hook adds this to every message:
+A hook adds the context to every message:
 
 ```
 video `from-monge-to-kantorovich` "From Monge to Kantorovich"
@@ -38,119 +30,89 @@ Text selected in the PDF: "…"
 Notes for this video: …/notes/from-monge-to-kantorovich.md
 ```
 
-So "explain this", "why 0.4?" and "put that in my notes" are complete questions.
+## More examples
 
-## Things people ask it
+> Don't trust the video. Compute the cost of the plan on screen in Python, then find the best plan. Is its 2.1 right?
 
-### Check the video
+![Claude runs Python and confirms 4.3 and 2.1](docs/img/check.webp)
 
-![Claude computes the cost of the plan on screen in Python and confirms 4.3 and 2.1](docs/img/check.webp)
+It is. The plan on screen costs 4.3. Claude computed all 14 corners of the problem, found one at 2.1, and gave a separate proof that nothing is cheaper.
 
-> Don't trust the video. Compute the cost of the plan on screen in Python, then solve for the best plan and tell me if the video's 2.1 is right.
+> Put this in my notes: the formula with each symbol explained, the numbers you checked, the frame, and one quiz question with a hidden answer.
 
-It read the numbers on the frame, ran the code and went through all 14 corners of the problem. The plan on screen costs 4.3, the best one costs 2.1, and the next best 2.5.
+![Claude writes the formula, the numbers, a frame and a quiz question into the notes](docs/img/note.webp)
 
-### Write the notes
-
-![Claude writes formulas, checked numbers and two quiz questions into the notes beside the video](docs/img/write.webp)
-
-> Put this in my notes: the formula with each symbol explained, the numbers you just checked, the frame, and two quiz questions with hidden answers.
-
-The notes are one Markdown file that you both edit. You see the changes as they land, and Undo takes them back.
-
-### Turn a scene into something you can move
-
-![Dragging rho changes how much mass the plan ships](docs/img/play.webp)
+The notes are a Markdown file on your Mac. You can type in it while Claude is writing, and Undo removes what Claude wrote.
 
 > Make this scene something I can play with: one web page where I drag rho and the masses. Check it against the video's numbers, then save it next to the video.
 
-It took about five minutes. **[Try the page it made](https://triquang26.github.io/fovea/demo/unbalanced.html).**
+![Dragging rho changes how much mass the plan ships](docs/img/play.webp)
 
-### Read the whole course at once
-
-![A table of how the Sinkhorn update changes over five lectures, with the minute of each change](docs/img/library-read.webp)
-
-> Read all five lectures. Where does the Sinkhorn update change, and what is the new formula each time? One table, with the minute.
-
-It read five transcripts, gave the lecture and minute for each change, and said which formula it had worked out itself.
-
-### Ask without leaving the video
-
-![A floating chat opens over the video and answers with lectures and minutes](docs/img/chat.webp)
+This took about five minutes. [Try the page](https://triquang26.github.io/fovea/demo/unbalanced.html).
 
 > I have 15 minutes before a talk on retrieval. Which parts of these five lectures should I watch again? Three lines at most, with lecture and minutes.
 
-`⌘N` opens a chat over whatever you are watching. It is separate from the video's own chat. Press `Esc` to put it away and the answer waits in the sidebar.
+![A chat window over the video answers with lectures and minutes](docs/img/chat.webp)
 
-### Type `/`
+`⌘N` opens this window over whatever is playing. It is separate from the chat that belongs to the video. `Esc` puts it in the sidebar, where Claude goes on working.
 
-![The slash menu over a video](docs/img/slash.webp)
+## Slash commands
+
+Type `/` in any chat. Your own Claude Code commands and skills are in the same list.
 
 | | |
 |---|---|
-| `/explain` | this moment, slowly, with a small example |
+| `/explain` | explain this moment slowly, with a small example |
 | `/mark` | point at it on the picture |
-| `/quiz` | questions on this scene, one at a time |
+| `/quiz` | ask me questions on this scene, one at a time |
 | `/note` | write this moment in my notes |
-| `/check` | compute the numbers on screen again |
+| `/check` | compute the numbers on screen again in Python |
 | `/play` | make a page where I can move the numbers |
 | `/paper` | find where the paper says this |
 | `/library` | look for this across all my videos |
 
-Below these come your own Claude Code commands and skills.
-
-## The rest of the app
-
-It is also a good place to watch a lecture without Claude.
-
-- **Notes** beside the video, with formulas, to-do items, hidden answers and times that play when you click them.
-- **Drawing** on the picture. Press `A` and circle something. It comes back at that moment, and the video file is never changed.
-- **The PDF** next to the video. Hold `⇧` and drag to cut out a figure and ask about it.
-- **Search** over every title, scene and spoken line.
-- **Sharing** a video by link through your own Hugging Face account.
+## Without Claude
 
 ![Page 22 of the book open beside the lecture](docs/img/paper.webp)
 
+You can read the PDF next to the video and take notes with formulas, hidden answers and timestamps that play when you click them. Press `A` to draw on the frame. `⌘T` searches titles, scenes and everything said in the subtitles. With a Hugging Face account you can also upload a video and share it by link.
+
 ## Install
 
-Open `Fovea.dmg` and drag Fovea to Applications. The app is not yet registered with Apple, so macOS stops it the first time. Go to System Settings, Privacy & Security, and click **Open Anyway**.
+Open `Fovea.dmg` and drag the app to Applications. It is not registered with Apple, so macOS blocks it the first time. Allow it under System Settings, Privacy & Security, Open Anyway.
 
-Or in Terminal:
+Or use Terminal:
 
 ```sh
 curl -fsSL https://triquang26.github.io/fovea/install.sh | bash
 ```
 
-Then drop an MP4 or MOV on the window, with its PDF and subtitles if you have them. Open Settings (`⌘,`) to install Claude Code and sign in.
+Then drop an MP4 or MOV on the window, along with its PDF and subtitles if you have them.
 
-| To | You need |
-|---|---|
-| watch, take notes and draw | nothing else |
-| use Claude | a Claude account that includes Claude Code |
-| let Claude follow what is said | subtitles for the video (SRT or VTT) |
-| share a video by link | a Hugging Face token with write access |
+For the Claude parts you need an account that includes Claude Code. Settings (`⌘,`) installs it and signs you in. Claude follows what is said from a subtitle file (SRT or VTT); Fovea does not transcribe. Uploading needs a Hugging Face token with write access.
 
-## Good to know
+## Permissions and privacy
 
-- In the chat, Claude Code runs in auto mode. It does not stop to ask you before it runs a command or edits a file, and Claude Code's own safety check blocks what looks risky. The terminal asks as usual.
-- Claude can be wrong. Ask it to show the line of the transcript or to run the numbers.
-- Your questions, and what Claude reads to answer them, go to Anthropic through your account. Fovea has no server and collects nothing.
-- The lectures in these pictures were made with a separate video engine, which is not part of the download.
+In the chat, Claude runs commands and edits files without asking first. Claude Code's own safety check still blocks what looks risky. If you want to approve each step, use the terminal.
+
+Your questions, and what Claude reads to answer them, go to Anthropic through your account. A video leaves your Mac only if you press Upload, and then anyone with the link can watch it. Fovea has no server and collects nothing.
 
 ## Keys
 
-| Key | |
+| | |
 |---|---|
-| `⌘N` | a new chat over the video |
-| `⌘J`, `⌘L` | the video's own chat, pin this moment to a question |
-| `⌘T` | search everything |
-| `Space`, `←` `→`, `[` `]` | play, 5 seconds, previous and next scene |
-| `A`, `H` | draw on the picture, hide the drawings |
-| `⇧` and drag | cut out a part of the video or the PDF |
-| `⌘E`, `⌘S` | documents, sidebar |
+| `⌘N` | new chat over the video |
+| `⌘J` | the video's own chat |
+| `⌘L` | add this moment to a question |
+| `⌘T` | search |
+| `Space`, `←` `→` | play, 5 seconds back or forward |
+| `[` `]` | previous, next scene |
+| `A`, `H` | draw on the frame, hide the drawings |
+| `⇧` and drag | cut out part of the video or the PDF to ask about |
+| `⌘E`, `⌘S` | show or hide the documents, the sidebar |
 
-## Where things are
+## Files
 
-Videos you add are in `~/Movies/Fovea`. Notes, chats and settings are in `~/Library/Application Support/Fovea`. To remove Fovea, delete the app and these two folders. If you connected Hugging Face, the token is in Keychain Access as "Fovea Hugging Face".
+Videos you add are copied to `~/Movies/Fovea`. Notes, chats and settings are in `~/Library/Application Support/Fovea`. To remove Fovea, delete the app and these two folders. A Hugging Face token is stored in Keychain Access as "Fovea Hugging Face".
 
-Parts by other people are listed in `Fovea.app/Contents/Resources/THIRD_PARTY.txt`. Fovea is an independent project. It is not made or endorsed by Anthropic, Google or Hugging Face.
+Third-party parts are listed in `Fovea.app/Contents/Resources/THIRD_PARTY.txt`. Fovea is not affiliated with Anthropic, Google or Hugging Face. The lectures in the recordings were made with another tool, which is not in the download.
